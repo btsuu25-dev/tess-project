@@ -1,203 +1,332 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Đánh giá & Phản hồi</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Thanh toán - iPhone 13</title>
 
-<style>
-  * {
-    box-sizing: border-box;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
 
-  body {
-    margin: 0;
-    background: #f4f6fa;
-    display: flex;
-    justify-content: center;
-  }
+        body {
+            margin: 0;
+            background: #e5e5e5;
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+        }
 
-  /* iPhone 13 frame */
-  .phone {
-    width: 390px;
-    min-height: 844px;
-    background: #f4f6fa;
-  }
+        /* Khung iPhone 13 */
+        .iphone-13 {
+            width: 390px;
+            height: 844px;
+            background: #f4f6f9;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            position: relative;
+        }
 
-  /* Header */
-  .header {
-    height: 88px;
-    background: linear-gradient(90deg, #4a78d0, #5b8def);
-    color: white;
-    display: flex;
-    align-items: flex-end;
-    padding: 0 16px 14px;
-    position: relative;
-  }
+        /* Header */
+        .header {
+            height: 64px;
+            background: linear-gradient(135deg, #4f7fd6, #5a8be0);
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+        }
 
-  .header h1 {
-    flex: 1;
-    text-align: center;
-    font-size: 18px;
-    margin: 0;
-  }
+        .header .back {
+            font-size: 22px;
+            cursor: pointer;
+        }
 
-  .back {
-    position: absolute;
-    left: 16px;
-    bottom: 14px;
-    font-size: 22px;
-  }
+        .header .title {
+            flex: 1;
+            text-align: center;
+            font-weight: 600;
+            font-size: 18px;
+        }
 
-  .done {
-    position: absolute;
-    right: 16px;
-    bottom: 14px;
-    width: 28px;
-    height: 28px;
-    background: #2ecc71;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-  }
+        .header .step {
+            font-size: 14px;
+            opacity: 0.9;
+        }
 
-  .content {
-    padding: 16px;
-  }
+        /* Nội dung */
+        .content {
+            padding: 16px;
+            padding-bottom: 100px;
+        }
 
-  .card {
-    background: white;
-    border-radius: 16px;
-    padding: 16px;
-    box-shadow: 0 4px 12px rgba(0,0,0,.05);
-    margin-bottom: 16px;
-  }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 16px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+        }
 
-  .row {
-    display: flex;
-    gap: 12px;
-  }
+        .barber-info {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
 
-  .avatar {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    object-fit: cover;
-  }
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
 
-  .title {
-    font-weight: bold;
-  }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
-  .muted {
-    color: #777;
-    font-size: 14px;
-  }
+        .info h4 {
+            margin: 0;
+            font-size: 16px;
+        }
 
-  .divider {
-    height: 1px;
-    background: #eee;
-    margin: 16px 0;
-  }
+        .info p {
+            margin: 2px 0;
+            font-size: 13px;
+            color: #6b7280;
+        }
 
-  .space-between {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
+        .divider {
+            height: 1px;
+            background: #e5e7eb;
+            margin: 12px 0;
+        }
 
-  .stars {
-    text-align: center;
-    font-size: 32px;
-    color: #f5c542;
-  }
+        .row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin: 6px 0;
+        }
 
-  textarea {
-    width: 100%;
-    height: 90px;
-    border-radius: 12px;
-    border: none;
-    background: #f2f3f7;
-    padding: 12px;
-    resize: none;
-    outline: none;
-  }
+        /* Thanh toán */
+        .section-title {
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
 
-  .btn {
-    margin-top: 16px;
-    width: 100%;
-    height: 48px;
-    border-radius: 12px;
-    border: none;
-    background: #4a78d0;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-  }
+        .payment-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
 
-  .footer-text {
-    text-align: center;
-    color: #999;
-    font-size: 13px;
-    margin-top: 12px;
-  }
-</style>
+        .payment-left {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .icon {
+            width: 36px;
+            height: 26px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .radio {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid #c7cbd1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .radio.checked {
+            background: #4f7fd6;
+            border-color: #4f7fd6;
+            color: white;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .note {
+            text-align: center;
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 10px;
+        }
+
+        /* Footer xác nhận */
+        .footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to top, #f4f6f9 70%, transparent);
+        }
+
+        .confirm-btn {
+            width: 100%;
+            height: 50px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4f7fd6, #5a8be0);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .confirm-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Popup thành công */
+        .success-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-box {
+            width: 280px;
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .success-box h3 {
+            margin: 10px 0;
+        }
+
+        .success-box p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .success-box button {
+            margin-top: 16px;
+            width: 100%;
+            height: 44px;
+            border: none;
+            border-radius: 10px;
+            background: #4f7fd6;
+            color: white;
+            font-weight: 600;
+        }
+    </style>
 </head>
 
 <body>
-  <div class="phone">
+<div class="iphone-13">
+
+    <!-- Header -->
     <div class="header">
-      <div class="back">←</div>
-      <h1>ĐÁNH GIÁ & PHẢN HỒI</h1>
-      <div class="done">✓</div>
+        <div class="back">←</div>
+        <div class="title">THANH TOÁN</div>
+        <div class="step">Bước 5/6</div>
     </div>
 
+    <!-- Content -->
     <div class="content">
-      <!-- Info card -->
-      <div class="card">
-        <div class="row">
-          <img src="https://randomuser.me/api/portraits/men/32.jpg" class="avatar" />
-          <div>
-            <div class="title">Lịch hẹn hoàn tất!</div>
-            <div>Hưng Barber</div>
-            <div class="muted">Salon A<br>123 Nguyễn Trãi, Quận 1, TP.HCM</div>
-          </div>
+        <div class="card">
+            <div class="barber-info">
+                <div class="avatar">
+                    <img src="https://i.imgur.com/8Km9tLL.jpg">
+                </div>
+                <div class="info">
+                    <h4>Hùng Barber</h4>
+                    <p>Salon A</p>
+                    <p>123 Nguyễn Trãi, Q1, TP.HCM</p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+            <div class="row"><span>Ngày hẹn</span><strong>Thứ 3, 24/4</strong></div>
+            <div class="row"><span>Giờ hẹn</span><strong>15:00</strong></div>
+            <div class="row"><span>Dịch vụ</span><strong>Cắt tóc nam</strong></div>
+            <div class="row"><span></span><strong>100.000 đ</strong></div>
         </div>
 
-        <div class="divider"></div>
+        <div class="card">
+            <div class="section-title">Chọn hình thức thanh toán</div>
 
-        <div class="row muted">
-          ⏰ Thứ 3, 24/4 - 15:00
+            <div class="payment-option">
+                <div class="payment-left">
+                    <div class="icon">💵</div>
+                    <div>Tiền mặt</div>
+                </div>
+                <div class="radio checked">✓</div>
+            </div>
+
+            <div class="payment-option">
+                <div class="payment-left">
+                    <div class="icon">💳</div>
+                    <div>Thẻ tín dụng</div>
+                </div>
+                <div class="radio"></div>
+            </div>
+
+            <div class="divider"></div>
+            <div class="total">
+                <span>Tổng cộng</span>
+                <span>100.000 đ</span>
+            </div>
         </div>
 
-        <div class="space-between" style="margin-top: 12px">
-          <div>Dịch vụ: Cắt tóc nam</div>
-          <strong>100.000 đ</strong>
-        </div>
-      </div>
-
-      <!-- Review -->
-      <div class="card">
-        <div class="title" style="text-align:center">
-          Chọn hình thức thanh toán
-        </div>
-
-        <div class="stars">★★★★★</div>
-
-        <div style="margin: 12px 0 6px">Viết nhận xét:</div>
-
-        <textarea placeholder="Hãy chia sẻ những nhận xét của bạn về trải nghiệm tại salon này..."></textarea>
-
-        <button class="btn">Gửi đánh giá</button>
-
-        <div class="footer-text">
-          Chúng tôi rất trân trọng ý kiến đóng góp của bạn.
-        </div>
-      </div>
+        <div class="note">Vui lòng kiểm tra lại thông tin trước khi xác nhận.</div>
     </div>
-  </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <button class="confirm-btn" onclick="done()">Xác nhận & Hoàn tất</button>
+    </div>
+
+    <!-- Popup -->
+    <div class="success-overlay" id="success">
+        <div class="success-box">
+            <h3>🎉 Đặt lịch thành công</h3>
+            <p>Hẹn gặp bạn tại salon đúng giờ nhé!</p>
+            <button onclick="closePopup()">OK</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function done() {
+    document.getElementById('success').style.display = 'flex';
+}
+function closePopup() {
+    document.getElementById('success').style.display = 'none';
+}
+</script>
+
 </body>
 </html>
