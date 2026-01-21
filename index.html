@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thông tin Salon</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #eaeaea;
+      font-family: Arial, sans-serif;
+    }
+
+    .phone {
+      width: 390px;
+      min-height: 844px;
+      margin: 20px auto;
+      background: #f6f7fb;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Header */
+    .header {
+      background: #4a74c9;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px;
+      font-weight: bold;
+    }
+
+    .header .icon {
+      font-size: 18px;
+    }
+
+    .header .title {
+      font-size: 15px;
+    }
+
+    /* Content */
+    .content {
+      padding: 16px;
+    }
+
+    h2 {
+      margin: 6px 0;
+    }
+
+    .address {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .salon-img {
+      width: 100%;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    /* Sections */
+    .section {
+      background: #fff;
+      padding: 14px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .section h3 {
+      margin-top: 0;
+    }
+
+    /* Services */
+    .service-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .services p {
+      margin: 6px 0;
+    }
+
+    .btn-primary {
+      background: #4a74c9;
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Rating */
+    .rating-box {
+      display: flex;
+      gap: 16px;
+    }
+
+    .score .big {
+      font-size: 40px;
+      font-weight: bold;
+    }
+
+    .score .stars {
+      color: #f5a623;
+    }
+
+    .score .count {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .bars div {
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .bar {
+      height: 6px;
+      background: #f5a623;
+      border-radius: 4px;
+      margin: 0 6px;
+    }
+
+    .w80 { width: 80px; }
+    .w60 { width: 60px; }
+    .w40 { width: 40px; }
+    .w20 { width: 20px; }
+    .w10 { width: 10px; }
+
+    .btn-outline {
+      margin-top: 10px;
+      background: #4a74c9;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    /* Comments */
+    .comment {
+      display: flex;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .comment img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+    }
+
+    .name {
+      font-weight: bold;
+    }
+
+    .name span {
+      font-weight: normal;
+      font-size: 12px;
+      color: #777;
+      margin-left: 6px;
+    }
+
+    .comment .stars {
+      color: #f5a623;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="phone">
+    <!-- Header -->
+    <div class="header">
+      <span class="icon">←</span>
+      <span class="title">THÔNG TIN SALON</span>
+      <span class="icon">♡</span>
+    </div>
+
+    <div class="content">
+      <h2>Salon A</h2>
+      <div class="address">📍 123 Nguyễn Trãi, Quận 1, TP.HCM</div>
+
+      <img
+        class="salon-img"
+        src="https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3"
+        alt="Salon"
+      />
+
+      <div class="section">
+        <h3>Dịch vụ</h3>
+        <div class="service-row">
+          <div class="services">
+            <p>Cắt tóc nam: <strong>100.000 đ</strong></p>
+            <p>Gội đầu: <strong>50.000 đ</strong></p>
+            <p>Nhuộm tóc: <strong>300.000 đ</strong></p>
+          </div>
+          <button class="btn-primary">Đặt lịch</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Đánh giá từ khách hàng</h3>
+        <div class="rating-box">
+          <div class="score">
+            <div class="big">4.5</div>
+            <div class="stars">⭐⭐⭐⭐☆</div>
+            <div class="count">(120 đánh giá)</div>
+          </div>
+
+          <div class="bars">
+            <div><span></span><span class="bar w80"></span>80</div>
+            <div><span></span><span class="bar w60"></span>25</div>
+            <div><span></span><span class="bar w40"></span>10</div>
+            <div><span></span><span class="bar w20"></span>3</div>
+            <div><span></span><span class="bar w10"></span>2</div>
+          </div>
+        </div>
+
+        <button class="btn-outline">Viết nhận xét</button>
+      </div>
+
+      <div class="comment">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="" />
+        <div>
+          <div class="name">Nam Nguyễn <span>2 ngày trước</span></div>
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>
+            Dịch vụ rất chuyên nghiệp, salon sạch sẽ và nhân viên thân thiện.
+            Sẽ quay lại!
+          </p>
+        </div>
+      </div>
+
+      <div class="comment">
+        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="" />
+        <div>
+          <div class="name">An Lê <span>5 ngày trước</span></div>
+          <div class="stars">⭐⭐⭐⭐☆</div>
+          <p>
+            Cắt tóc đẹp, giá cả hợp lý, chỉ hơi đông khách nên phải chờ lâu.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
