@@ -1,197 +1,203 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xác nhận lịch hẹn</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Đánh giá & Phản hồi</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
 
-    body {
-      margin: 0;
-      background: #f2f4f8;
-      display: flex;
-      justify-content: center;
-    }
+  body {
+    margin: 0;
+    background: #f4f6fa;
+    display: flex;
+    justify-content: center;
+  }
 
-    /* Khung giả lập mobile */
-    .app {
-      width: 390px;
-      min-height: 100vh;
-      background: #f2f4f8;
-    }
+  /* iPhone 13 frame */
+  .phone {
+    width: 390px;
+    min-height: 844px;
+    background: #f4f6fa;
+  }
 
-    /* Header */
-    .header {
-      background: linear-gradient(135deg, #4a78d0, #5b8de3);
-      color: #fff;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+  /* Header */
+  .header {
+    height: 88px;
+    background: linear-gradient(90deg, #4a78d0, #5b8def);
+    color: white;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 16px 14px;
+    position: relative;
+  }
 
-    .back {
-      font-size: 22px;
-      cursor: pointer;
-    }
+  .header h1 {
+    flex: 1;
+    text-align: center;
+    font-size: 18px;
+    margin: 0;
+  }
 
-    .title {
-      font-size: 18px;
-      font-weight: 600;
-      flex: 1;
-      text-align: center;
-      margin-right: 22px;
-    }
+  .back {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    font-size: 22px;
+  }
 
-    /* Card */
-    .card {
-      background: #fff;
-      margin: 16px;
-      border-radius: 12px;
-      padding: 16px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-    }
+  .done {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    width: 28px;
+    height: 28px;
+    background: #2ecc71;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+  }
 
-    /* Barber info */
-    .barber {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #eee;
-    }
+  .content {
+    padding: 16px;
+  }
 
-    .avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 8px;
-      object-fit: cover;
-    }
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.05);
+    margin-bottom: 16px;
+  }
 
-    .barber-info h3 {
-      margin: 0;
-      font-size: 16px;
-    }
+  .row {
+    display: flex;
+    gap: 12px;
+  }
 
-    .barber-info p {
-      margin: 2px 0;
-      color: #666;
-      font-size: 14px;
-    }
+  .avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
 
-    /* Field */
-    .field {
-      margin-top: 14px;
-    }
+  .title {
+    font-weight: bold;
+  }
 
-    .label {
-      font-weight: 600;
-      margin-bottom: 6px;
-      display: block;
-    }
+  .muted {
+    color: #777;
+    font-size: 14px;
+  }
 
-    .input {
-      border: 1px solid #e1e5ee;
-      border-radius: 8px;
-      padding: 12px;
-      background: #fafbff;
-      font-size: 15px;
-    }
+  .divider {
+    height: 1px;
+    background: #eee;
+    margin: 16px 0;
+  }
 
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+  .space-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
 
-    .price {
-      font-weight: 600;
-    }
+  .stars {
+    text-align: center;
+    font-size: 32px;
+    color: #f5c542;
+  }
 
-    /* Button */
-    .btn {
-      margin: 24px 16px 8px;
-      background: linear-gradient(135deg, #4a78d0, #5b8de3);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 16px;
-      font-weight: 600;
-      width: calc(100% - 32px);
-      cursor: pointer;
-    }
+  textarea {
+    width: 100%;
+    height: 90px;
+    border-radius: 12px;
+    border: none;
+    background: #f2f3f7;
+    padding: 12px;
+    resize: none;
+    outline: none;
+  }
 
-    .note {
-      text-align: center;
-      font-size: 13px;
-      color: #666;
-      padding-bottom: 24px;
-    }
-  </style>
+  .btn {
+    margin-top: 16px;
+    width: 100%;
+    height: 48px;
+    border-radius: 12px;
+    border: none;
+    background: #4a78d0;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  .footer-text {
+    text-align: center;
+    color: #999;
+    font-size: 13px;
+    margin-top: 12px;
+  }
+</style>
 </head>
 
 <body>
-  <div class="app">
-
-    <!-- Header -->
+  <div class="phone">
     <div class="header">
       <div class="back">←</div>
-      <div class="title">XÁC NHẬN LỊCH HẸN</div>
+      <h1>ĐÁNH GIÁ & PHẢN HỒI</h1>
+      <div class="done">✓</div>
     </div>
 
-    <!-- Card -->
-    <div class="card">
+    <div class="content">
+      <!-- Info card -->
+      <div class="card">
+        <div class="row">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" class="avatar" />
+          <div>
+            <div class="title">Lịch hẹn hoàn tất!</div>
+            <div>Hưng Barber</div>
+            <div class="muted">Salon A<br>123 Nguyễn Trãi, Quận 1, TP.HCM</div>
+          </div>
+        </div>
 
-      <!-- Barber -->
-      <div class="barber">
-        <img
-          src="https://randomuser.me/api/portraits/men/32.jpg"
-          alt="Barber"
-          class="avatar"
-        />
-        <div class="barber-info">
-          <h3>Hưng Barber</h3>
-          <p>Salon A</p>
-          <p>123 Nguyễn Trãi, Quận 1, TP.HCM</p>
+        <div class="divider"></div>
+
+        <div class="row muted">
+          ⏰ Thứ 3, 24/4 - 15:00
+        </div>
+
+        <div class="space-between" style="margin-top: 12px">
+          <div>Dịch vụ: Cắt tóc nam</div>
+          <strong>100.000 đ</strong>
         </div>
       </div>
 
-      <!-- Date -->
-      <div class="field">
-        <label class="label">Ngày hẹn:</label>
-        <div class="input">Thứ 3, 24/4</div>
-      </div>
+      <!-- Review -->
+      <div class="card">
+        <div class="title" style="text-align:center">
+          Chọn hình thức thanh toán
+        </div>
 
-      <!-- Time -->
-      <div class="field">
-        <label class="label">Giờ hẹn:</label>
-        <div class="input">15:00</div>
-      </div>
+        <div class="stars">★★★★★</div>
 
-      <!-- Service -->
-      <div class="field">
-        <label class="label">Dịch vụ:</label>
-        <div class="input row">
-          <span>Cắt tóc nam</span>
-          <span class="price">100.000 đ</span>
+        <div style="margin: 12px 0 6px">Viết nhận xét:</div>
+
+        <textarea placeholder="Hãy chia sẻ những nhận xét của bạn về trải nghiệm tại salon này..."></textarea>
+
+        <button class="btn">Gửi đánh giá</button>
+
+        <div class="footer-text">
+          Chúng tôi rất trân trọng ý kiến đóng góp của bạn.
         </div>
       </div>
-
     </div>
-
-    <!-- Button -->
-    <button class="btn">Xác nhận đặt lịch</button>
-
-    <div class="note">
-      Vui lòng kiểm tra lại thông tin trước khi xác nhận.
-    </div>
-
   </div>
 </body>
 </html>
